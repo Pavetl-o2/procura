@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-print-defaults>
+@media print {
+  @page { margin: 0.5in; }
+  h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+  figure, table, pre, blockquote, img, svg, tr, [class~="card" i] { break-inside: avoid; }
+  img, svg { max-width: 100%; }
+  p { orphans: 3; widows: 3; }
+}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #F1EDE5; -webkit-font-smoothing: antialiased; }
+    a { color: #2B2620; text-decoration: none; }
+    a:hover { color: #A34A2A; }
+    ::selection { background: #E4DCCC; }
+  </style>
+</helmet>
+
+<div style="font-family: Helvetica, Arial, sans-serif; color: #2B2620; background: #F1EDE5;">
+
+  <!-- ══════════ HEADER ══════════ -->
+  <header style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 20px clamp(20px, 5vw, 64px); mix-blend-mode: normal;">
+    <a href="#inicio" style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 24px; letter-spacing: 0.18em; text-transform: uppercase; color: {{ logoColor }}; transition: color 0.3s ease;">{{ brandName }}</a>
+    <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; letter-spacing: 0.14em;">
+      <button onClick="{{ setES }}" style="{{ esBtnStyle }}">ES</button>
+      <span style="opacity: 0.4;">/</span>
+      <button onClick="{{ setEN }}" style="{{ enBtnStyle }}">EN</button>
+    </div>
+  </header>
+
+  <!-- ══════════ HERO (estática, la siguiente sección la cubre) ══════════ -->
+  <section id="inicio" data-screen-label="Hero" style="position: sticky; top: 0; z-index: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 clamp(20px, 7vw, 96px); box-sizing: border-box; background-color: #F1EDE5; background-image: linear-gradient(90deg, rgba(241,237,229,0.94) 0%, rgba(241,237,229,0.75) 45%, rgba(241,237,229,0.25) 100%), url('images/hero.png'); background-size: cover; background-position: center;">
+    <p style="margin: 0 0 24px; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #8A6D4B;">{{ t.heroKicker }}</p>
+    <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(44px, 8vw, 108px); line-height: 1.04; max-width: 14ch; text-wrap: balance;">{{ t.heroTitle }}</h1>
+    <p style="margin: 32px 0 0; max-width: 44ch; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.7; color: #55503F;">{{ t.heroSub }}</p>
+    <div style="position: absolute; bottom: 36px; left: clamp(20px, 7vw, 96px); display: flex; align-items: center; gap: 12px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #8A6D4B;">
+      <span style="display: block; width: 1px; height: 44px; background: #8A6D4B;"></span>
+      <span>{{ t.scroll }}</span>
+    </div>
+  </section>
+
+  <!-- ══════════ ABOUT (aparece sobre el hero) ══════════ -->
+  <section id="nosotros" data-screen-label="About" style="position: relative; z-index: 2; background: #2B2620; color: #F1EDE5; padding: clamp(80px, 14vh, 160px) clamp(20px, 7vw, 96px); box-sizing: border-box;">
+    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(32px, 6vw, 96px); align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #C9A876;">{{ t.aboutKicker }}</p>
+        <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(34px, 4.5vw, 60px); line-height: 1.1; text-wrap: balance;">{{ t.aboutTitle }}</h2>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 24px; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.8; color: #D9D2C4;">
+        <p style="margin: 0;">{{ t.aboutP1 }}</p>
+        <p style="margin: 0;">{{ t.aboutP2 }}</p>
+        <div style="display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 56px); margin-top: 16px; border-top: 1px solid rgba(241,237,229,0.2); padding-top: 28px;">
+          <sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(30px, 3vw, 42px); color: #F1EDE5;">{{ s.value }}</span>
+              <span style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #C9A876;">{{ s.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ EXPERTISE — secciones que se apilan ══════════ -->
+  <div id="expertise" style="position: relative; z-index: 3;">
+    <sc-for list="{{ expertise }}" as="ex" hint-placeholder-count="3">
+      <section data-screen-label="{{ ex.label }}" style="position: sticky; top: 0; min-height: 100vh; box-sizing: border-box; background: {{ ex.bg }}; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: stretch; border-top: 1px solid rgba(43,38,32,0.15);">
+        <!-- imagen -->
+        <div style="position: relative; min-height: 38vh; background: {{ ex.imgBg }}; overflow: hidden;">
+          <div style="position: absolute; inset: 0; background-image: url('images/{{ ex.imgFile }}'); background-size: cover; background-position: center;"></div>
+        </div>
+        <!-- texto -->
+        <div style="display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: clamp(48px, 8vh, 120px) clamp(24px, 5vw, 88px); box-sizing: border-box;">
+          <div style="display: flex; align-items: baseline; gap: 18px; border-bottom: 1px solid #2B2620; padding-bottom: 20px;">
+            <span style="font-family: 'Courier New', monospace; font-size: 13px; color: #8A6D4B;">{{ ex.num }}</span>
+            <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(38px, 5vw, 68px); line-height: 1.05;">{{ ex.title }}</h2>
+          </div>
+          <p style="margin: 0; max-width: 52ch; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.8; color: #55503F;">{{ ex.body }}</p>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px;">
+            <sc-for list="{{ ex.points }}" as="pt" hint-placeholder-count="3">
+              <li style="display: flex; align-items: baseline; gap: 12px; font-size: 14px; letter-spacing: 0.04em; color: #2B2620;">
+                <span style="display: inline-block; width: 18px; height: 1px; background: #8A6D4B; flex-shrink: 0; transform: translateY(-4px);"></span>
+                <span>{{ pt }}</span>
+              </li>
+            </sc-for>
+          </ul>
+        </div>
+      </section>
+    </sc-for>
+  </div>
+
+  <!-- ══════════ CONTACTO ══════════ -->
+  <section id="contacto" data-screen-label="Contact" style="position: relative; z-index: 4; background: #2B2620; color: #F1EDE5; padding: clamp(80px, 14vh, 160px) clamp(20px, 7vw, 96px) 48px; box-sizing: border-box;">
+    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(40px, 6vw, 96px);">
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        <p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #C9A876;">{{ t.contactKicker }}</p>
+        <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(38px, 5vw, 72px); line-height: 1.08; text-wrap: balance;">{{ t.contactTitle }}</h2>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px; font-size: 15px; line-height: 1.7; color: #D9D2C4;">
+          <a href="mailto:hola@agencia.com" style="color: #F1EDE5; border-bottom: 1px solid {{ accentHover }}; align-self: flex-start; padding-bottom: 2px;">hola@agencia.com</a>
+          <span>+52 55 0000 0000</span>
+          <span>{{ t.contactCity }}</span>
+        </div>
+      </div>
+      <form style="display: flex; flex-direction: column; gap: 18px;">
+        <input placeholder="{{ t.formName }}" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px; padding: 14px 2px; background: transparent; border: none; border-bottom: 1px solid rgba(241,237,229,0.35); color: #F1EDE5; outline: none;" style-focus="border-bottom: 1px solid #C9A876;">
+        <input placeholder="{{ t.formEmail }}" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px; padding: 14px 2px; background: transparent; border: none; border-bottom: 1px solid rgba(241,237,229,0.35); color: #F1EDE5; outline: none;" style-focus="border-bottom: 1px solid #C9A876;">
+        <textarea placeholder="{{ t.formMsg }}" rows="4" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px; padding: 14px 2px; background: transparent; border: none; border-bottom: 1px solid rgba(241,237,229,0.35); color: #F1EDE5; outline: none; resize: vertical;" style-focus="border-bottom: 1px solid #C9A876;"></textarea>
+        <button type="button" style="align-self: flex-start; margin-top: 10px; font-family: Helvetica, Arial, sans-serif; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #F1EDE5; background: {{ accent }}; border: none; padding: 16px 36px; cursor: pointer;" style-hover="background: {{ accentHover }};">{{ t.formSend }}</button>
+      </form>
+    </div>
+    <div style="max-width: 1200px; margin: clamp(60px, 10vh, 120px) auto 0; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; border-top: 1px solid rgba(241,237,229,0.2); padding-top: 24px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(241,237,229,0.5);">
+      <span>{{ brandName }} — {{ t.footerTag }}</span>
+      <span>© 2026</span>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;brandName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;PROCURA&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Marca&quot;},&quot;defaultLang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;es&quot;,&quot;options&quot;:[&quot;es&quot;,&quot;en&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Idioma&quot;},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#A34A2A&quot;,&quot;options&quot;:[&quot;#A34A2A&quot;,&quot;#3E5C4B&quot;,&quot;#31506B&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Marca&quot;}}">
+class Component extends DCLogic {
+  state = { lang: null };
+
+  componentDidMount() {
+    const saved = localStorage.getItem('agencia-lang');
+    if (saved) this.setState({ lang: saved });
+    this._onScroll = () => {
+      const past = window.scrollY > window.innerHeight * 0.6;
+      if (past !== this.state.pastHero) this.setState({ pastHero: past });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._onScroll();
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+  }
+
+  setLang(lang) {
+    localStorage.setItem('agencia-lang', lang);
+    this.setState({ lang });
+  }
+
+  renderVals() {
+    const lang = this.state.lang || this.props.defaultLang || 'es';
+    const es = lang === 'es';
+    const brandName = this.props.brandName || 'PROCURA';
+    const accent = this.props.accentColor || '#A34A2A';
+    // hover más claro derivado del acento
+    const accentHover = { '#A34A2A': '#C96F4A', '#3E5C4B': '#5C7F6B', '#31506B': '#4F7291' }[accent] || accent;
+
+    const t = es ? {
+      heroKicker: 'Procurement FF&E · OS&E',
+      heroTitle: 'Equipamos los hoteles que el mundo recuerda.',
+      heroSub: 'Gestión integral de procurement de FF&E y OS&E para proyectos de hotelería: desde la especificación y compra hasta la logística e instalación final.',
+      scroll: 'Desliza',
+      aboutKicker: 'Nosotros',
+      aboutTitle: 'Del concepto del diseñador a la apertura del hotel.',
+      aboutP1: 'Somos una agencia especializada en la gestión de compras para la industria hotelera. Actuamos como el puente entre diseñadores, operadores y fabricantes, asegurando que cada pieza — del mobiliario a la mantelería — llegue a tiempo, dentro de presupuesto y con la calidad especificada.',
+      aboutP2: 'Nuestro equipo administra el ciclo completo: presupuestación, licitación, negociación con proveedores globales, control de calidad, logística internacional e instalación en sitio.',
+      contactKicker: 'Contacto',
+      contactTitle: 'Hablemos de su próximo proyecto.',
+      contactCity: 'Ciudad de México, MX',
+      formName: 'Nombre',
+      formEmail: 'Correo electrónico',
+      formMsg: 'Cuéntenos sobre su proyecto',
+      formSend: 'Enviar',
+      footerTag: 'Procurement para hotelería',
+      stats: [
+        { value: '120+', label: 'Proyectos entregados' },
+        { value: '18', label: 'Países' },
+        { value: '400+', label: 'Proveedores auditados' },
+      ],
+      expertise: [
+        {
+          num: '01', label: 'Hospitalidad', title: 'Hospitalidad',
+          imgFile: 'hospitalidad.png',
+          bg: '#F1EDE5', imgBg: '#E4DCCC',
+          body: 'Procurement completo de FF&E y OS&E para hoteles, resorts y spas. Coordinamos la compra de mobiliario, iluminación, textiles y equipamiento operativo alineados a los estándares de cada marca hotelera.',
+          points: ['Mobiliario y acabados (FF&E)', 'Equipamiento operativo (OS&E)', 'Estándares de marca y model rooms'],
+        },
+        {
+          num: '02', label: 'Residencial', title: 'Residencial',
+          imgFile: 'fb.png',
+          bg: '#E9E3D6', imgBg: '#DDD3BE',
+          body: 'Para residencias de marca y desarrollos residenciales de lujo, traducimos las especificaciones del diseñador en órdenes de compra precisas, cuidando cada detalle desde la selección de materiales hasta el amueblado final.',
+          points: ['Residencias de marca (branded residences)', 'Paquetes de amueblado llave en mano', 'Piezas a medida y ediciones especiales'],
+        },
+        {
+          num: '03', label: 'F&B', title: 'F&B',
+          imgFile: 'residencial.png',
+          bg: '#F1EDE5', imgBg: '#E4DCCC',
+          body: 'Restaurantes, bares y espacios gastronómicos exigen equipamiento tan funcional como bello. Gestionamos desde vajilla y cristalería hasta mobiliario de comedor y equipos especializados de cocina.',
+          points: ['Vajilla, cristalería y cubertería', 'Mobiliario de comedor y bar', 'Equipos de cocina y back of house'],
+        },
+      ],
+    } : {
+      heroKicker: 'FF&E · OS&E Procurement',
+      heroTitle: 'We furnish the hotels the world remembers.',
+      heroSub: 'End-to-end FF&E and OS&E procurement management for hospitality projects: from specification and purchasing to logistics and final installation.',
+      scroll: 'Scroll',
+      aboutKicker: 'About us',
+      aboutTitle: 'From the designer\u2019s concept to the hotel\u2019s opening day.',
+      aboutP1: 'We are a procurement agency specialized in the hospitality industry. We act as the bridge between designers, operators and manufacturers, ensuring every piece — from furniture to linens — arrives on time, on budget and to the specified quality.',
+      aboutP2: 'Our team manages the full cycle: budgeting, tendering, negotiation with global suppliers, quality control, international logistics and on-site installation.',
+      contactKicker: 'Contact',
+      contactTitle: 'Let\u2019s talk about your next project.',
+      contactCity: 'Mexico City, MX',
+      formName: 'Name',
+      formEmail: 'Email',
+      formMsg: 'Tell us about your project',
+      formSend: 'Send',
+      footerTag: 'Hospitality procurement',
+      stats: [
+        { value: '120+', label: 'Projects delivered' },
+        { value: '18', label: 'Countries' },
+        { value: '400+', label: 'Vetted suppliers' },
+      ],
+      expertise: [
+        {
+          num: '01', label: 'Hospitality', title: 'Hospitality',
+          imgFile: 'hospitalidad.png',
+          bg: '#F1EDE5', imgBg: '#E4DCCC',
+          body: 'Complete FF&E and OS&E procurement for hotels, resorts and spas. We coordinate the purchase of furniture, lighting, textiles and operating equipment aligned to each hotel brand\u2019s standards.',
+          points: ['Furniture & finishes (FF&E)', 'Operating supplies (OS&E)', 'Brand standards & model rooms'],
+        },
+        {
+          num: '02', label: 'Residential', title: 'Residential',
+          imgFile: 'fb.png',
+          bg: '#E9E3D6', imgBg: '#DDD3BE',
+          body: 'For branded residences and luxury residential developments, we translate the designer\u2019s specifications into precise purchase orders, caring for every detail from material selection to final furnishing.',
+          points: ['Branded residences', 'Turnkey furnishing packages', 'Bespoke pieces & special editions'],
+        },
+        {
+          num: '03', label: 'F&B', title: 'F&B',
+          imgFile: 'residencial.png',
+          bg: '#F1EDE5', imgBg: '#E4DCCC',
+          body: 'Restaurants, bars and dining spaces demand equipment as functional as it is beautiful. We manage everything from tableware and glassware to dining furniture and specialized kitchen equipment.',
+          points: ['Tableware, glassware & flatware', 'Dining & bar furniture', 'Kitchen & back-of-house equipment'],
+        },
+      ],
+    };
+
+    const btnBase = 'appearance: none; background: none; border: none; cursor: pointer; font-family: Helvetica, Arial, sans-serif; font-size: 12px; letter-spacing: 0.14em; padding: 4px;';
+    const styleOf = (active) => {
+      const o = {
+        appearance: 'none', background: 'none', border: 'none', cursor: 'pointer',
+        fontFamily: 'Helvetica, Arial, sans-serif', fontSize: '12px', letterSpacing: '0.14em',
+        padding: '4px', color: active ? accent : 'rgba(43,38,32,0.45)',
+        borderBottom: active ? '1px solid ' + accent : '1px solid transparent',
+      };
+      return o;
+    };
+
+    return {
+      brandName,
+      t,
+      stats: t.stats,
+      expertise: t.expertise,
+      setES: () => this.setLang('es'),
+      setEN: () => this.setLang('en'),
+      esBtnStyle: styleOf(es),
+      enBtnStyle: styleOf(!es),
+      accent,
+      accentHover,
+      logoColor: this.state.pastHero ? '#FFFFFF' : accent,
+    };
+  }
+}
+</script>
+<script>
+(async () => {
+  if (!document.title || !document.title.trim()) document.title = "Agencia Procurement";
+  // rAF raced with a short timeout: inside a cross-origin iframe (PrintMode),
+  // rAF can be throttled or paused even while the tab is focused, which would
+  // hang the scroll loop and never reach print(). Same pattern as
+  // buildExportSettleScript (export/shared.ts).
+  var raf = function () {
+    return Promise.race([
+      new Promise(function (r) { requestAnimationFrame(r); }),
+      new Promise(function (r) { setTimeout(r, 50); }),
+    ]);
+  };
+  var t0 = performance.now();
+  var mark = function (phase) {
+    var ms = Math.round(performance.now() - t0);
+    console.info('[autoprint]', phase, ms + 'ms');
+    try { parent.postMessage({ __omelette_autoprint: { phase: phase, ms: ms } }, '*'); } catch (e) {}
+  };
+  mark('start');
+  // Prepend so page-supplied @page / break rules (deck-stage's margin:0,
+  // author CSS) keep source-order precedence over the baseline.
+  const baseCss = document.createElement('style');
+  baseCss.textContent = "@media print {\n  figure, table { break-inside: avoid; }\n  *, *::before, *::after {\n    print-color-adjust: exact; -webkit-print-color-adjust: exact;\n    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;\n    animation-delay: -99s !important; animation-duration: .001s !important;\n    animation-iteration-count: 1 !important; animation-fill-mode: both !important;\n    animation-play-state: running !important; transition-duration: 0s !important;\n  }\n}";
+  document.head.prepend(baseCss);
+  if (document.readyState === 'loading') {
+    await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+  }
+  let ds = document.querySelector('deck-stage');
+  // whenDefined never resolves when nothing registers the element, so only
+  // await it when a <deck-stage> tag exists (and race a timeout regardless).
+  if (ds && !customElements.get('deck-stage')) {
+    try {
+      await Promise.race([
+        customElements.whenDefined('deck-stage'),
+        new Promise((r) => setTimeout(r, 3000)),
+      ]);
+    } catch (e) {}
+    ds = document.querySelector('deck-stage');
+  }
+  // dc-runtime assigns window.DCLogic at init and mounts into #dc-root on
+  // DOMContentLoaded; settle on that subtree so React has rendered before
+  // print(). Non-DC pages fall through to weighing body.
+  const isDc = !ds && 'DCLogic' in window;
+  const settleRoot = ds || (isDc ? document.getElementById('dc-root') : null) || document.body;
+  if (settleRoot) {
+    // Weigh only content children — skip script/style/template so inline
+    // Babel/CSS doesn't register as stable "content" before the framework
+    // has mounted anything.
+    const MEDIA = 'img,svg,canvas,video,picture,iframe,embed,object';
+    const weigh = () => {
+      let text = 0, media = 0;
+      for (const c of settleRoot.children) {
+        const t = c.tagName;
+        if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+        text += (c.textContent || '').trim().length;
+        media += c.querySelectorAll(MEDIA).length + (c.matches(MEDIA) ? 1 : 0);
+      }
+      return text + media * 100;
+    };
+    // "Non-zero and stable" alone is not sufficient to mean rendered: generic
+    // body can carry a static shell while async main content is pending, and
+    // #dc-root can carry the root DC's static text while child refs are still
+    // .sc-placeholder boxes. Gate generic on readyState 'complete', and never
+    // accept stability while a dc-runtime placeholder is present.
+    const isGeneric = settleRoot === document.body;
+    // A placeholder whose fetch failed (.sc-placeholder-error inside) keeps
+    // .sc-placeholder forever — don't wait on it. JS loop, not :has(), so an
+    // engine without :has() support can't throw out of the while and skip
+    // print() entirely.
+    var pendingPlaceholders = function () {
+      var all = settleRoot.querySelectorAll('.sc-placeholder'), n = 0;
+      for (var i = 0; i < all.length; i++)
+        if (!all[i].querySelector('.sc-placeholder-error')) n++;
+      return n;
+    };
+    const deadline = Date.now() + 15000;
+    let last = -1, stable = 0;
+    while (Date.now() < deadline) {
+      const n = weigh();
+      const ready =
+        (!isGeneric || document.readyState === 'complete') &&
+        pendingPlaceholders() === 0;
+      if (n > 0 && n === last && ready) { if (++stable >= 2) break; } else { stable = 0; }
+      last = n;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+  mark('settle-done' + (settleRoot ? ' (errs=' + settleRoot.querySelectorAll('.sc-placeholder-error').length + ' pending=' + pendingPlaceholders() + ')' : ''));
+  // Project support.js may predate runtime default-seeding; push via bridge.
+  if (isDc && window.__dcSetProps && window.__dcRootName) {
+    try {
+      const dpEl = document.querySelector('script[data-dc-script]');
+      const meta = JSON.parse((dpEl && dpEl.getAttribute('data-props')) || '{}');
+      const bag = {};
+      for (const k in meta)
+        if (k[0] !== '$' && meta[k] && meta[k].default !== undefined)
+          bag[k] = meta[k].default;
+      if (Object.keys(bag).length) {
+        window.__dcSetProps(window.__dcRootName(), bag);
+        await new Promise((r) => setTimeout(r, 50));
+      }
+    } catch (e) {}
+  }
+  // Reveal content gated on scroll or visibility before printing. Lazy <img>,
+  // IntersectionObserver fade-ins, and collapsed <details> don't render while
+  // off-screen, so a long page would print with them blank or closed. Open
+  // every <details>, force native-lazy images eager, and scroll the document
+  // through its full height to trip lazy-load + IO; then wait (bounded) for the
+  // newly-triggered images. Inert for deck-stage (slides aren't scroll-gated).
+  try {
+    for (const d of document.querySelectorAll('details')) d.open = true;
+    for (const img of document.querySelectorAll('img[loading="lazy"]'))
+      img.loading = 'eager';
+    const scroller = document.scrollingElement || document.documentElement;
+    const full = Math.max(scroller.scrollHeight, document.body.scrollHeight);
+    const step = window.innerHeight || 800;
+    var scrollDeadline = Date.now() + 4000;
+    for (let y = 0; y <= full && Date.now() < scrollDeadline; y += step) {
+      window.scrollTo(0, y);
+      await raf();
+    }
+    window.scrollTo(0, 0);
+    await Promise.race([
+      Promise.all(
+        [...document.images].map((img) =>
+          img.complete
+            ? null
+            : new Promise((res) => {
+                img.addEventListener('load', res, { once: true });
+                img.addEventListener('error', res, { once: true });
+              })
+        )
+      ),
+      new Promise((r) => setTimeout(r, 4000)),
+    ]);
+  } catch (e) {}
+  mark('scroll-done');
+  try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]); } catch (e) {}
+  mark('fonts-done');
+  // Jump every animation to its end state so print() never captures a slide
+  // mid-entrance. Ordering matters: the 0s-transition style must be live
+  // BEFORE data-deck-active is set so attribute-keyed transitions don't
+  // start a (now-0s) run from the pre-active base.
+  const st = document.createElement('style');
+  st.textContent = '*,*::before,*::after{animation-delay:-99s !important;animation-duration:.001s !important;animation-iteration-count:1 !important;animation-fill-mode:both !important;animation-play-state:running !important;transition-duration:0s !important}';
+  document.head.appendChild(st);
+  for (const d of document.querySelectorAll('deck-stage')) {
+    for (const c of d.children) {
+      const t = c.tagName;
+      if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+      c.setAttribute('data-deck-active', '');
+    }
+  }
+  // Re-append deck-stage's @page last so no author @page can add a margin and
+  // spill each full-bleed slide onto two sheets. Backstop for old copies.
+  if (ds) {
+    let pg = document.getElementById('deck-stage-print-page');
+    if (!pg) {
+      pg = document.createElement('style');
+      pg.textContent = '@page{size:' + (+ds.getAttribute('width') || 1920) +
+        'px ' + (+ds.getAttribute('height') || 1080) + 'px;margin:0}';
+    }
+    document.body.appendChild(pg);
+  }
+  try {
+    const sweep = () => {
+      for (const a of document.getAnimations()) {
+        try { a.finish(); } catch (e) {
+          try { a.currentTime = (a.effect && a.effect.getComputedTiming().duration) || 0; a.pause(); } catch (e2) {}
+        }
+      }
+    };
+    sweep();
+    await raf();
+    sweep();
+    await raf();
+  } catch (e) {}
+  // A document that owns its print CSS (the doc-page starter injects the
+  // meta at runtime; hand-rolled print designs author it) gets no automatic
+  // page geometry and keeps its forced breaks: strip the injected default
+  // @page — write time cannot see a runtime-injected meta — skip the frame
+  // override below, and skip the fakepage-flattening further down. What
+  // still applies: the print baseline and break-hygiene defaults (no @page
+  // in either; low specificity, so the document's own print CSS wins) and
+  // the break-inside relaxation on >page elements (avoid on those cannot
+  // be honored whoever authored it).
+  var ownsPrint = !!document.querySelector('meta[name="omelette-owns-print" i]');
+  if (ownsPrint) {
+    var dst = document.querySelector('style[data-omelette-print-defaults]');
+    if (dst && dst.textContent) {
+      dst.textContent = dst.textContent.replace(/@page\b[^{}]*\{[^}]*\}/, '');
+    }
+  }
+  // Size the PDF page to the rendered design unless the file opted into
+  // standard paper via @page{size:letter|A4|…} or declared print ownership
+  // via the meta above. Decks own their own @page.
+  // Wrappers (body, …) lose padding+margin so the frame sits at (0,0); the
+  // frame itself loses only margin — its padding is INSIDE the measured
+  // rect and must stay, or content shifts and leaves a gap at bottom/right.
+  var __m = null;
+  try { __m = (() => {
+  var STAMP = true;
+  var docEl = document.documentElement;
+  var doc = { width: docEl.scrollWidth, height: docEl.scrollHeight };
+  // Name-presence check, case-insensitive — the same contract as the
+  // instant-PDF path's runtime check in deck-stage-export.ts. The name is
+  // a string literal here because that file interpolates this script into
+  // its print script, so importing a shared constant from it would be a
+  // cycle; measure.test.ts pins the literal so the two cannot drift apart
+  // silently.
+  var ownsPrint = !!document.querySelector('meta[name="omelette-owns-print" i]');
+
+  var ds = document.querySelector('deck-stage');
+  if (ds) {
+    var dw = Number(ds.getAttribute('width')) || 1920;
+    var dh = Number(ds.getAttribute('height')) || 1080;
+    var n = typeof ds.length === 'number' ? ds.length : ds.children.length;
+    var idx = typeof ds.index === 'number' ? ds.index : 0;
+    var frames = [];
+    for (var i = 0; i < n; i++) frames.push({ left: 0, top: 0, width: dw, height: dh });
+    return { kind: 'deck', source: 'declared', doc: doc, frames: frames,
+      authored: frames.map(function(){return{width:true,height:true}}),
+      deck: { width: dw, height: dh, slideCount: n, index: idx },
+      signals: { paperPage: false, pxPage: false, ownsPrint: ownsPrint } };
+  }
+
+  // Declared kind: a doc-page tag names the kind outright, so no signal
+  // heuristics run (like the deck branch above, signals report false —
+  // they describe inferred classifications only). The tag alone is not
+  // trusted: the element must have upgraded (shadowRoot present), so a
+  // leftover tag whose script was deleted falls through to the heuristics
+  // that handle plain markup.
+  var stageSx = window.scrollX || 0, stageSy = window.scrollY || 0;
+  var dp = document.querySelector('doc-page');
+  if (dp && dp.shadowRoot) {
+    // Crop to the sheet, not the host — the desk around it is screen-only
+    // chrome that must not land in PNG exports.
+    var sheet = dp.shadowRoot.querySelector('.sheet');
+    var sr = (sheet || dp).getBoundingClientRect();
+    return { kind: 'paper-doc', source: 'declared', doc: doc,
+      frames: [{ left: sr.left + stageSx, top: sr.top + stageSy,
+        width: sr.width, height: sr.height }],
+      authored: [{ width: false, height: false }],
+      signals: { paperPage: false, pxPage: false, ownsPrint: ownsPrint } };
+  }
+  var paperPage = false, pxPage = false;
+  var eachRule = function (fn) {
+    for (var s = 0; s < document.styleSheets.length; s++) {
+      var rs; try { rs = document.styleSheets[s].cssRules; } catch (e) { continue; }
+      for (var r = 0; r < rs.length; r++) {
+        fn(rs[r]);
+        if (rs[r].cssRules) for (var n = 0; n < rs[r].cssRules.length; n++) fn(rs[r].cssRules[n]);
+      }
+    }
+  };
+  eachRule(function (r) {
+    if (r.type !== 6) return;
+    var m = /\bsize\s*:\s*([^;}]+)/i.exec(r.cssText || '');
+    if (!m) return;
+    if (/\b(letter|a[3-5]|legal|ledger)\b/i.test(m[1])) paperPage = true;
+    if (/\d+(?:\.\d+)?px\b/i.test(m[1])) pxPage = true;
+  });
+  var signals = { paperPage: paperPage, pxPage: pxPage, ownsPrint: ownsPrint };
+
+  var pxVal = function (v) {
+    var m = /^(\d+(?:\.\d+)?)px$/.exec(v || ''); return m ? +m[1] : 0;
+  };
+  var authoredPx = function (el, prop) {
+    if (pxVal(el.style[prop])) return true;
+    var attr = el.getAttribute(prop);
+    if (attr && /^\d+$/.test(attr)) return true;
+    var hit = false;
+    eachRule(function (r) {
+      if (hit || r.type !== 1 || !r.style) return;
+      try { if (el.matches(r.selectorText) && pxVal(r.style[prop])) hit = true; } catch (e) {}
+    });
+    return hit;
+  };
+
+  var el = document.body, rootPxW = false;
+  for (;;) {
+    var kids = [];
+    for (var c = 0; c < el.children.length; c++) {
+      var t = el.children[c].tagName;
+      if (t !== 'SCRIPT' && t !== 'STYLE' && t !== 'TEMPLATE') kids.push(el.children[c]);
+    }
+    if (kids.length !== 1 || !(kids[0] instanceof HTMLElement)) break;
+    if (STAMP) el.setAttribute('data-om-frame-wrap', '');
+    el = kids[0];
+    rootPxW = authoredPx(el, 'width');
+    if (rootPxW) break;
+  }
+  if (!rootPxW) rootPxW = authoredPx(el, 'width');
+
+  // @page{size:letter} alone is a flowing doc; with a px-width root it's a
+  // fixed sheet pretending to be paper — fall through and size to render.
+  if (paperPage && !rootPxW) {
+    return { kind: 'paper-doc', source: 'inferred', doc: doc, signals: signals,
+      frames: [{ left: 0, top: 0, width: doc.width, height: doc.height }],
+      authored: [{ width: false, height: false }] };
+  }
+
+  var sx = window.scrollX || 0, sy = window.scrollY || 0;
+  var rectOf = function (e) {
+    var r = e.getBoundingClientRect();
+    var oy; try { oy = getComputedStyle(e).overflowY; } catch (err) {}
+    var h = oy === 'visible' ? Math.max(r.height, e.scrollHeight || 0) : r.height;
+    return { left: r.left + sx, top: r.top + sy, width: r.width, height: h };
+  };
+
+  // Multi-frame: off unless the page opts in via data-om-multi-frame on the
+  // stop element — the explicit opt-in is what guards against card grids
+  // and pricing tables that match the geometry but aren't separate
+  // canvases. Two ways to name the frames, explicit first:
+  // 1. Descendants marked data-om-frame-export (the social-frames starter
+  //    marks each asset frame; shells/panels around them are presentation,
+  //    so nesting is expected). Document order.
+  // 2. Fallback, no marked descendants: direct children with an authored px
+  //    width AND height (the original geometry heuristic).
+  // Frames may be different sizes (a gallery mixes 1080×1920 stories with
+  // 728×90 banners); data-om-frame-label rides along for export filenames.
+  if (el.hasAttribute('data-om-multi-frame')) {
+    var visOk = function (e) {
+      var cs; try { cs = getComputedStyle(e); } catch (err) { return false; }
+      return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.position !== 'fixed';
+    };
+    // A frame's crop is its VISUAL box — never the scrollHeight-inflated
+    // rect that rectOf computes for page roots. Shadow-DOM hover controls
+    // (image-slot's Replace bar parks 29px below its host) and similar
+    // escaping UI contribute scrollable overflow to the frame, and the
+    // inflated height both squashes the nominal-size resize and drags
+    // content below the frame into the crop. Zoom-independent; bit every
+    // slot-bearing frame.
+    var frameRectOf = function (e) {
+      var r = e.getBoundingClientRect();
+      return { left: r.left + sx, top: r.top + sy, width: r.width, height: r.height };
+    };
+    var pushCand = function (list, e) {
+      if (!visOk(e)) return;
+      var rc = frameRectOf(e);
+      if (rc.width < 2 || rc.height < 2) return;
+      var lbl = e.getAttribute('data-om-frame-label');
+      if (lbl) rc.label = lbl;
+      list.push(rc);
+    };
+    var cands = [];
+    var marked = el.querySelectorAll('[data-om-frame-export]');
+    if (marked.length) {
+      for (var mk = 0; mk < marked.length; mk++) pushCand(cands, marked[mk]);
+    } else {
+      for (var k = 0; k < el.children.length; k++) {
+        var ch = el.children[k];
+        if (!authoredPx(ch, 'width') || !authoredPx(ch, 'height')) continue;
+        pushCand(cands, ch);
+      }
+    }
+    if (cands.length >= 2) {
+      return { kind: 'multi-frame', source: 'inferred', doc: doc, signals: signals,
+        frames: cands, authored: cands.map(function(){return{width:true,height:true}}) };
+    }
+  }
+
+  if (STAMP) el.setAttribute('data-om-frame', '');
+  return { kind: 'single-canvas', source: 'inferred', doc: doc, signals: signals,
+    frames: [rectOf(el)],
+    authored: [{ width: rootPxW, height: authoredPx(el, 'height') }] };
+})(); } catch (e) {}
+  var frame = null;
+  if (!ownsPrint && __m && __m.kind === 'single-canvas') {
+    var f = __m.frames && __m.frames[0];
+    if (f && f.width >= 200 && f.height >= 200) {
+      frame = f;
+      var fst = document.createElement('style');
+      fst.textContent = '@media print{@page{size:' + Math.ceil(f.width) + 'px ' +
+        Math.ceil(f.height) + 'px;margin:0}' +
+        'html,body,[data-om-frame-wrap]{padding:0!important;margin:0!important;background:none!important}' +
+        '[data-om-frame]{margin:0!important}}';
+      document.body.appendChild(fst);
+    }
+  }
+  // Relax break-inside on oversized elements. An element taller than a
+  // printable page can't honor break-inside: avoid — browsers either overflow
+  // it or push it whole to the next page, leaving a blank gap, then break it
+  // anyway at an arbitrary point. After the final layout (content revealed,
+  // animations jumped), find elements taller than a page that still compute
+  // break-inside: avoid and reset them to auto, so the browser breaks them at
+  // their children's boundaries instead (children keep their own avoid). PAGE_PX
+  // is a conservative portrait estimate at 96 CSS px/in — Letter/A4 usable
+  // height minus our 0.5in margins — so only clearly-oversized elements are
+  // touched and under-page elements still stay whole. Skipped for decks (slides
+  // are sized to the page) and for fixed-size canvases (frame set, or an author
+  // px-based @page) — runs as before for flowing docs on letter/A4.
+  try {
+    if (!ds && !frame && !(__m && __m.signals && __m.signals.pxPage)) {
+      const PAGE_PX = 1024;
+      // Our print defaults add a real @page margin only when the source has
+      // no @page of its own; computed style can't tell us (it reports screen
+      // media), so read the injected rule directly.
+      const defaults = document.querySelector('style[data-omelette-print-defaults]');
+      const pageInset = /@page\s*\{[^}]*margin/.test(defaults ? defaults.textContent || '' : '');
+      const SEL = 'section,article,figure,table,pre,blockquote,[class~="card" i],[class~="page" i],[class~="sheet" i]';
+      for (const el of document.body.querySelectorAll(SEL)) {
+        if (el instanceof HTMLElement && el.offsetHeight > PAGE_PX) {
+          el.setAttribute('data-om-oversized', '');
+          // Fake-paged docs simulate sheets with over-tall break-after:page
+          // boxes; honoring the break spills half-blank pages and ends a
+          // colored box mid-sheet. Flow them, and (only when we own the page
+          // inset) drop the redundant padding/background via the rule below.
+          const cs = getComputedStyle(el);
+          // An owns-print doc's forced breaks are intentional sheet
+          // boundaries, never fake-paged simulation — don't strip them.
+          // The break-inside relaxation above still applies: avoid on a
+          // >page element is impossible to honor whoever authored it.
+          if (
+            !ownsPrint &&
+            (cs.breakAfter === 'page' || cs.pageBreakAfter === 'always')
+          ) {
+            el.setAttribute('data-om-fakepage', '');
+          }
+        }
+      }
+      const ost = document.createElement('style');
+      ost.textContent = '@media print{' +
+        '[data-om-oversized]{break-inside:auto !important;page-break-inside:auto !important}' +
+        '[data-om-fakepage]{break-after:auto !important;page-break-after:auto !important}' +
+        (pageInset ? '[data-om-fakepage]{padding:0 !important;background:none !important}' : '') +
+        '}';
+      document.head.appendChild(ost);
+    }
+  } catch (e) {}
+  // macOS Preview renders Skia-PDF Luminosity soft-masks as opaque grey boxes;
+  // swap the CSS that triggers them for Preview-safe forms.
+  try {
+    for (const el of document.body.querySelectorAll('*')) {
+      const cs = getComputedStyle(el);
+
+      if (cs.boxShadow !== 'none' && cs.filter === 'none') {
+        const outs = [], kept = [];
+        for (const s of cs.boxShadow.split(/,(?![^(]*[)])/)) {
+          const t = s.trim();
+          const m = t.match(/^(rgba?[(][^)]+[)]) (-?[0-9.]+px) (-?[0-9.]+px) ([0-9.]+px) -?[0-9.]+px$/);
+          if (m && parseFloat(m[4]) > 0) outs.push('drop-shadow(' + m[2] + ' ' + m[3] + ' ' + m[4] + ' ' + m[1] + ')');
+          else kept.push(t);
+        }
+        if (outs.length) {
+          el.style.setProperty('filter', outs.join(' '), 'important');
+          el.style.setProperty('box-shadow', kept.join(', ') || 'none', 'important');
+        }
+      }
+
+      const mask = cs.maskImage && cs.maskImage !== 'none' ? cs.maskImage : cs.webkitMaskImage;
+      if (mask && mask !== 'none' && cs.filter === 'none') el.style.setProperty('filter', 'opacity(1)', 'important');
+    }
+  } catch (e) {}
+  mark('print-calling');
+  setTimeout(() => { try { window.print(); } catch (e) {} }, 200);
+})();
+</script>
+</body>
+</html>

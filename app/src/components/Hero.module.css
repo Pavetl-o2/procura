@@ -1,0 +1,68 @@
+.hero {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 clamp(20px, 7vw, 96px);
+  box-sizing: border-box;
+  background-color: var(--color-cream);
+  background-image: linear-gradient(
+      90deg,
+      rgba(241, 237, 229, 0.94) 0%,
+      rgba(241, 237, 229, 0.75) 45%,
+      rgba(241, 237, 229, 0.25) 100%
+    ),
+    url('/images/hero.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.kicker {
+  margin: 0 0 24px;
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-bronze);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(44px, 8vw, 108px);
+  line-height: 1.04;
+  max-width: 14ch;
+  text-wrap: balance;
+}
+
+.subtitle {
+  margin: 32px 0 0;
+  max-width: 44ch;
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.7;
+  color: var(--color-ink-soft);
+}
+
+.scrollHint {
+  position: absolute;
+  bottom: 36px;
+  left: clamp(20px, 7vw, 96px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-bronze);
+}
+
+.scrollLine {
+  display: block;
+  width: 1px;
+  height: 44px;
+  background: var(--color-bronze);
+}
